@@ -172,10 +172,10 @@ const levelSelect=$("levelSelect");
 for(let n=1;n<=100;n++){const opt=document.createElement("option");opt.value=n;opt.textContent="Миссия "+n;levelSelect.appendChild(opt);}
 const savedName=localStorage.getItem("kalimaPlayerName")||"";
 const savedAvatar=localStorage.getItem("kalimaPlayerAvatar")||"🧑‍🎓";
-$("profileName").value=savedName;$("avatarSelect").value=savedAvatar;$("avatarPreview").textContent=savedAvatar;
+$("profileName").value=savedName;$("avatarSelect").value=savedAvatar;
 $("homeRecord").textContent=record;levelSelect.value=String(mission);
 $("record").textContent=record;
-$("avatarSelect").addEventListener("change",()=>{$("avatarPreview").textContent=$("avatarSelect").value;localStorage.setItem("kalimaPlayerAvatar",$("avatarSelect").value);});
+$("avatarSelect").addEventListener("change",()=>{localStorage.setItem("kalimaPlayerAvatar",$("avatarSelect").value);});
 $("startGameBtn").addEventListener("click",()=>{
  const name=$("profileName").value.trim()||"Бозигар";
  localStorage.setItem("kalimaPlayerName",name);
